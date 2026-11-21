@@ -1,3 +1,5 @@
+from datetime import date
+
 import fitz  # PyMuPDF
 from PIL import Image
 import os
@@ -140,7 +142,7 @@ for nome_chiave, file_data in ordinati_per_id:
             current_page += 1
         
         # Cartella di output univoca per mantenere ordine
-        out_folder = f"kill_team_img\{nome_chiave}"
+        out_folder = f"kill_team_img\{nome_chiave}_{date.today()}"
         
         # Lancia l'estrazione
         estrai_schede_miste(file_path, output_folder=out_folder, page_config=dynamic_page_config)
